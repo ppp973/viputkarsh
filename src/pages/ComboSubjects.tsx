@@ -107,30 +107,36 @@ export function ComboSubjects() {
             className="space-y-4"
           >
             {subjects.map((subject, index) => (
-              <Link
+              <motion.div
                 key={`${subject.id}-${index}`}
-                to={`/subject/${subCourseId}/${subject.id}`}
-                className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500/30 transition-colors shrink-0">
-                      <BookOpen className="w-6 h-6 text-indigo-300" />
+                <Link
+                  to={`/subject/${subCourseId}/${subject.id}`}
+                  className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500/30 transition-colors shrink-0">
+                        <BookOpen className="w-6 h-6 text-indigo-300" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-semibold text-white/90 group-hover:text-white transition-colors">
+                          {subject.title}
+                        </h3>
+                        {subject.total && (
+                          <p className="text-sm text-white/50 mt-1">
+                            {subject.total} Topics
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white/90 group-hover:text-white transition-colors">
-                        {subject.title}
-                      </h3>
-                      {subject.total && (
-                        <p className="text-sm text-white/50 mt-1">
-                          {subject.total} Topics
-                        </p>
-                      )}
-                    </div>
+                    <ChevronRight className="w-6 h-6 text-white/30 group-hover:text-white/70 transition-colors group-hover:translate-x-1" />
                   </div>
-                  <ChevronRight className="w-6 h-6 text-white/30 group-hover:text-white/70 transition-colors group-hover:translate-x-1" />
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
           </motion.div>
         )}

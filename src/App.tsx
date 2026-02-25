@@ -17,6 +17,21 @@ import { Watch } from "./pages/Watch";
 import { CommunityPopup } from "./components/CommunityPopup";
 import { SecurityGuard } from "./components/SecurityGuard";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+
+function PageWrapper({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+      className="h-full w-full"
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 function AppContent() {
   const location = useLocation();
@@ -42,18 +57,20 @@ function AppContent() {
     <SecurityGuard>
       <div className="min-h-screen bg-[#050505] text-white flex flex-col font-sans">
         <Navbar />
-        <div className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/master/:masterId" element={<Types />} />
-            <Route path="/type/:masterId/:typeId" element={<SubCategories />} />
-            <Route path="/courses/:typeId/:subTypeId" element={<Courses />} />
-            <Route path="/course/:courseId" element={<Subjects />} />
-            <Route path="/combo/:courseId/:subCourseId" element={<ComboSubjects />} />
-            <Route path="/subject/:courseId/:subjectId" element={<Topics />} />
-            <Route path="/topic/:courseId/:subjectId/:topicId" element={<Lectures />} />
-            <Route path="/watch/:courseId/:itemId/:tileId" element={<Watch />} />
-          </Routes>
+        <div className="flex-1 relative">
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+              <Route path="/master/:masterId" element={<PageWrapper><Types /></PageWrapper>} />
+              <Route path="/type/:masterId/:typeId" element={<PageWrapper><SubCategories /></PageWrapper>} />
+              <Route path="/courses/:typeId/:subTypeId" element={<PageWrapper><Courses /></PageWrapper>} />
+              <Route path="/course/:courseId" element={<PageWrapper><Subjects /></PageWrapper>} />
+              <Route path="/combo/:courseId/:subCourseId" element={<PageWrapper><ComboSubjects /></PageWrapper>} />
+              <Route path="/subject/:courseId/:subjectId" element={<PageWrapper><Topics /></PageWrapper>} />
+              <Route path="/topic/:courseId/:subjectId/:topicId" element={<PageWrapper><Lectures /></PageWrapper>} />
+              <Route path="/watch/:courseId/:itemId/:tileId" element={<PageWrapper><Watch /></PageWrapper>} />
+            </Routes>
+          </AnimatePresence>
         </div>
         <CommunityPopup isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
       </div>

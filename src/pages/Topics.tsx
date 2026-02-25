@@ -100,21 +100,27 @@ export function Topics() {
             className="space-y-3"
           >
             {topics.map((topic, index) => (
-              <Link
+              <motion.div
                 key={`${topic.id}-${index}`}
-                to={`/topic/${courseId}/${subjectId}/${topic.id}`}
-                className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all duration-300"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <List className="w-5 h-5 text-indigo-400" />
-                    <h3 className="text-lg font-medium text-white/90 group-hover:text-white transition-colors">
-                      {topic.title}
-                    </h3>
+                <Link
+                  to={`/topic/${courseId}/${subjectId}/${topic.id}`}
+                  className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all duration-300"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <List className="w-5 h-5 text-indigo-400" />
+                      <h3 className="text-lg font-medium text-white/90 group-hover:text-white transition-colors">
+                        {topic.title}
+                      </h3>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-white/70 transition-colors group-hover:translate-x-1" />
                   </div>
-                  <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-white/70 transition-colors group-hover:translate-x-1" />
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
           </motion.div>
         )}

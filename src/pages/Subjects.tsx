@@ -133,29 +133,35 @@ export function Subjects() {
                 : `/subject/${courseId}/${subject.id}`;
 
               return (
-                <Link
+                <motion.div
                   key={`${subject.id}-${index}`}
-                  to={linkTo}
-                className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500/30 transition-colors overflow-hidden shrink-0">
-                      {subject.cover_image ? (
-                        <img src={subject.cover_image} alt={subject.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                      ) : (
-                        <BookOpen className="w-6 h-6 text-indigo-300" />
-                      )}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                >
+                  <Link
+                    to={linkTo}
+                    className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500/30 transition-colors overflow-hidden shrink-0">
+                          {subject.cover_image ? (
+                            <img src={subject.cover_image} alt={subject.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                          ) : (
+                            <BookOpen className="w-6 h-6 text-indigo-300" />
+                          )}
+                        </div>
+                        <h3 className="text-xl font-semibold text-white/90 group-hover:text-white transition-colors">
+                          {subject.title}
+                        </h3>
+                      </div>
+                      <ChevronRight className="w-6 h-6 text-white/30 group-hover:text-white/70 transition-colors group-hover:translate-x-1" />
                     </div>
-                    <h3 className="text-xl font-semibold text-white/90 group-hover:text-white transition-colors">
-                      {subject.title}
-                    </h3>
-                  </div>
-                  <ChevronRight className="w-6 h-6 text-white/30 group-hover:text-white/70 transition-colors group-hover:translate-x-1" />
-                </div>
-              </Link>
-            );
-          })}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </motion.div>
         )}
       </main>

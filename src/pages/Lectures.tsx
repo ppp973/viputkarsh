@@ -140,38 +140,44 @@ export function Lectures() {
                   : lecture.file_url || '#';
 
                 return (
-                  <Link
+                  <motion.div
                     key={`${lecture.id}-${index}`}
-                    to={linkTo}
-                    state={{ title: lecture.title }}
-                    target={!isVideo ? "_blank" : undefined}
-                    rel={!isVideo ? "noopener noreferrer" : undefined}
-                    className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: index * 0.05 }}
                   >
-                    <div className="flex items-center gap-6">
-                      <div className="text-white/30 font-mono text-xl font-bold w-8 text-center">
-                        {String(index + 1).padStart(2, '0')}
+                    <Link
+                      to={linkTo}
+                      state={{ title: lecture.title }}
+                      target={!isVideo ? "_blank" : undefined}
+                      rel={!isVideo ? "noopener noreferrer" : undefined}
+                      className="group block bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-5 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10"
+                    >
+                      <div className="flex items-center gap-6">
+                        <div className="text-white/30 font-mono text-xl font-bold w-8 text-center">
+                          {String(index + 1).padStart(2, '0')}
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-lg font-medium text-white/90 group-hover:text-white transition-colors">
+                            {lecture.title}
+                          </h3>
+                          {isVideo && (
+                            <div className="flex items-center gap-2 mt-2 text-sm text-white/50">
+                              <Clock className="w-4 h-4" />
+                              <span>{lecture.duration || "45:00"}</span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500 group-hover:scale-110 transition-all duration-300">
+                          {isVideo ? (
+                            <PlayCircle className="w-5 h-5 text-indigo-300 group-hover:text-white" />
+                          ) : (
+                            <FileText className="w-5 h-5 text-indigo-300 group-hover:text-white" />
+                          )}
+                        </div>
                       </div>
-                      <div className="flex-1">
-                        <h3 className="text-lg font-medium text-white/90 group-hover:text-white transition-colors">
-                          {lecture.title}
-                        </h3>
-                        {isVideo && (
-                          <div className="flex items-center gap-2 mt-2 text-sm text-white/50">
-                            <Clock className="w-4 h-4" />
-                            <span>{lecture.duration || "45:00"}</span>
-                          </div>
-                        )}
-                      </div>
-                      <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500 group-hover:scale-110 transition-all duration-300">
-                        {isVideo ? (
-                          <PlayCircle className="w-5 h-5 text-indigo-300 group-hover:text-white" />
-                        ) : (
-                          <FileText className="w-5 h-5 text-indigo-300 group-hover:text-white" />
-                        )}
-                      </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </motion.div>
                 );
             })}
             

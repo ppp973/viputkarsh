@@ -7,14 +7,16 @@
       "config": { "distDir": "dist" }
     }
   ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "server.ts"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
+  "rewrites": [
+    { "source": "/api/master", "destination": "https://studyuk.site/UT/master_cat" },
+    { "source": "/api/types", "destination": "https://studyuk.site/UT/cat_type" },
+    { "source": "/api/subcat", "destination": "https://studyuk.site/UT/get_cat" },
+    { "source": "/api/courses", "destination": "https://studyuk.site/UT/get_courses" },
+    { "source": "/api/tiles", "destination": "https://studyuk.site/UT/get_tiles" },
+    { "source": "/api/comboTiles", "destination": "https://studyuk.site/UT/get_combo_tiles" },
+    { "source": "/api/layer2", "destination": "https://studyuk.site/UT/get_layer_two" },
+    { "source": "/api/layer3", "destination": "https://studyuk.site/UT/get_layer_three_content" },
+    { "source": "/api/videoMeta", "destination": "https://studyuk.site/UT/get_video_meta" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

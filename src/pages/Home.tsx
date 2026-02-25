@@ -281,30 +281,42 @@ export function Home() {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"
             >
               {activeSection === 'categories' && categories.map((cat, index) => (
-                <PremiumCard
+                <motion.div
                   key={`${cat.id}-${index}`}
-                  title={cat.cat}
-                  thumbnail={cat.image}
-                  link={`/master/${cat.id}`}
-                  badge="Premium"
-                  variant="circle"
-                />
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                >
+                  <PremiumCard
+                    title={cat.cat}
+                    thumbnail={cat.image}
+                    link={`/master/${cat.id}`}
+                    badge="Premium"
+                    variant="circle"
+                  />
+                </motion.div>
               ))}
 
               {activeSection === 'batches' && (
                 filteredBatches.length > 0 ? (
                   filteredBatches.map((batch, index) => (
-                    <PremiumCard
+                    <motion.div
                       key={`${batch.id}-${index}`}
-                      title={batch.title}
-                      thumbnail={batch.cover_image}
-                      link={`/course/${batch.id}`}
-                      badge="Batch"
-                      subtitle={`Price: ₹${batch.price}`}
-                      variant="rectangle"
-                      isFavorite={favorites.some(f => f.id === batch.id)}
-                      onFavoriteToggle={() => toggleFavorite(batch)}
-                    />
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: (index % 10) * 0.05 }}
+                    >
+                      <PremiumCard
+                        title={batch.title}
+                        thumbnail={batch.cover_image}
+                        link={`/course/${batch.id}`}
+                        badge="Batch"
+                        subtitle={`Price: ₹${batch.price}`}
+                        variant="rectangle"
+                        isFavorite={favorites.some(f => f.id === batch.id)}
+                        onFavoriteToggle={() => toggleFavorite(batch)}
+                      />
+                    </motion.div>
                   ))
                 ) : (
                   <div className="col-span-full py-20 text-center">
@@ -316,17 +328,23 @@ export function Home() {
               {activeSection === 'favorites' && (
                 filteredFavorites.length > 0 ? (
                   filteredFavorites.map((batch, index) => (
-                    <PremiumCard
+                    <motion.div
                       key={`${batch.id}-${index}`}
-                      title={batch.title}
-                      thumbnail={batch.cover_image}
-                      link={`/course/${batch.id}`}
-                      badge="Saved"
-                      subtitle={`Price: ₹${batch.price}`}
-                      variant="rectangle"
-                      isFavorite={true}
-                      onFavoriteToggle={() => toggleFavorite(batch)}
-                    />
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: index * 0.05 }}
+                    >
+                      <PremiumCard
+                        title={batch.title}
+                        thumbnail={batch.cover_image}
+                        link={`/course/${batch.id}`}
+                        badge="Saved"
+                        subtitle={`Price: ₹${batch.price}`}
+                        variant="rectangle"
+                        isFavorite={true}
+                        onFavoriteToggle={() => toggleFavorite(batch)}
+                      />
+                    </motion.div>
                   ))
                 ) : (
                   <div className="col-span-full py-20 text-center">
