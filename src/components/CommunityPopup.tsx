@@ -51,7 +51,7 @@ export function CommunityPopup({ isOpen, onClose }: CommunityPopupProps) {
                 </a>
 
                 <a
-                  href="https://t.me/+06Ittb_IqS1kMmY1"
+                  href="https://t.me/+0BbP6N3_Q-45MmQ1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 md:py-4 bg-blue-600 hover:bg-blue-500 text-white text-sm md:text-base font-bold rounded-xl md:rounded-2xl transition-all shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 md:gap-3 group active:scale-95"
