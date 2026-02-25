@@ -12,9 +12,9 @@ export function Navbar() {
 
   const menuItems = [
     { icon: MessageCircle, label: "Join WhatsApp Channel", link: "https://whatsapp.com/channel/0029VbAvDSX0QeahEg4kkE3U", color: "text-emerald-500" },
-    { icon: Send, label: "Join Telegram Channel", link: "https://t.me/+06Ittb_IqS1kMmY1", color: "text-blue-500" },
-    { icon: Phone, label: "Contact VIP Study", link: "https://t.me/+06Ittb_IqS1kMmY1", color: "text-indigo-500" },
-    { icon: FormInput, label: "Batch Request", link: "https://forms.gle/your-form", color: "text-orange-500" },
+    { icon: Send, label: "Join Telegram Channel", link: "https://t.me/+0BbP6N3_Q-45MmQ1", color: "text-blue-500" },
+    { icon: Phone, label: "Contact VIP Study", link: "https://t.me/+0BbP6N3_Q-45MmQ1", color: "text-indigo-500" },
+    { icon: FormInput, label: "Batch Request", link: "https://t.me/+0BbP6N3_Q-45MmQ1", color: "text-orange-500" },
   ];
 
   return (
